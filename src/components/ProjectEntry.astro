@@ -30,5 +30,5 @@ const url = projectUrl(project);
 		<h2>{title}</h2>
 		<span class="tag">({year})</span>
 	</div>
-	{(role || venue) && <p class="tile-sub">{[role, venue].filter(Boolean).join(' — ')}</p>}
+	{(role || venue) && <p class="tile-sub">{[role, venue].filter(Boolean).join(', ')}</p>}
 </a>

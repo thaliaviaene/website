@@ -55,6 +55,8 @@ Inspired by a Cargo template plus her mood board: editorial, quiet, lots of whit
 - Look: warm off-white page (`#f3f1ec`), near-black text, thin rules, font **Geist** (with **Geist Mono**
   only for small tags like `(2025)`). Fonts are self-hosted via npm (`@fontsource-variable/*`): no Google
   Fonts, no trackers, no cookies.
+- **No em dashes (—), en dashes (–), middle dots (·) or ellipsis characters (…)** anywhere in the site's
+  text, titles or descriptions. Use commas or plain words instead. Same when writing her project texts.
 - **All styling lives in `src/styles/global.css`**, with variables at the top (colours, fonts, sizes,
   spacing). Change those before adding new rules.
 - Keep it simple: no frameworks, no Tailwind, no client-side JavaScript beyond the tiny scroll-memory

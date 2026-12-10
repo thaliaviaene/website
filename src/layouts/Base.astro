@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, ogImage } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.name}` : SITE.name;
+const fullTitle = title ? `${title}, ${SITE.name}` : SITE.name;
 const path = Astro.url.pathname;
 ---
 
