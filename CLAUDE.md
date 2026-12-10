@@ -39,6 +39,11 @@ art director; you are the whole technical team. She gives direction and material
 - Hosted for free on **GitHub Pages** from the repo `thaliaviaene/website`.
 - **Every push to `main` publishes the site** automatically (`.github/workflows/deploy.yml`), live within
   about a minute. Check progress with `gh run list` / `gh run watch`.
+- **Blank page switch:** while `BLANK_PAGE = true` in `scripts/blank-page.mjs`, the live address shows
+  only the empty page in `blank-page/` (since 2026-12-10, at Thalia's request, until the site is ready).
+  Work and preview as usual (local builds stay complete); to launch, set it to `false` and push. Only do
+  that when she says the site can go online.
+- The gh login has no `workflow` scope, so pushes that change `.github/workflows/` are refused.
 - Domain `thaliaviaene.be` is registered at Combell; its DNS records (at Combell) point to GitHub Pages.
   Email `contact@thaliaviaene.be` is forwarded to her Gmail by Combell. Nothing in this repo touches either.
 
