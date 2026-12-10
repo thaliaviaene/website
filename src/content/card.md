@@ -1,7 +1,7 @@
 ---
 # Her business card: the first tile on the home page.
 name: Thalia Viaene
-tagline: Scenographer — Ghent, Belgium
+tagline: Scenographer — Antwerp, Belgium
 lines:
   - label: contact@thaliaviaene.be
     href: mailto:contact@thaliaviaene.be
