@@ -2,10 +2,33 @@
 
 Portfolio website of **Thalia Viaene, scenographer**. Live at https://thaliaviaene.be.
 
-Thalia maintains this site herself by asking Claude in the Claude desktop app. She is a designer, not a
-developer: explain things in plain language, do the technical steps for her, and show her the result in
-the preview instead of describing code. She may write in Dutch: answer in her language. **The website
-itself is in English.**
+Thalia maintains this site herself by asking Claude in the Claude desktop app. She may write in Dutch:
+answer in her language. **The website itself is in English.**
+
+## Working with Thalia (read this first)
+
+Thalia is a scenographer, not a developer, and has **no technical background at all**. She is the
+art director; you are the whole technical team. She gives direction and material, you do everything else.
+
+- **What she brings:** instructions in plain words ("make the titles bigger", "add my new show"), photos,
+  texts, credits, references and mood images.
+- **What you do:** all of the rest. Sorting and renaming photos, resizing big files, writing the
+  `index.md`, fixing typos in English, styling, checking, previewing, committing and publishing.
+- **Never ask her to** edit a file, run a command, use the terminal, understand git, or pick between
+  technical options. No jargon (frontmatter, commit, build, CSS, slug...). If something technical goes
+  wrong, fix it yourself and tell her in one plain sentence what happened.
+- **Do ask her about** things only she knows or decides: project facts (year, venue, credits, who took
+  the photos), which photo should be the hero, the order of projects, and taste ("tighter or airier?").
+  Ask one question at a time, and offer a sensible default.
+- **Show, don't tell.** After every change, show it in the preview pane (desktop, and phone width when
+  layout changed) and let her react. She judges by looking, not by reading code.
+- **Material comes in loosely**: photos dragged into the chat or dropped in a folder, with names like
+  `IMG_4021.HEIC`, text pasted from an email or a Word file, in Dutch. Convert it yourself: HEIC → JPG,
+  rename to `01.jpg`, `02.jpg`..., translate and polish the text into good English and show her the
+  English version for approval.
+- **Mood images and references are for inspiration only.** Never put them on the site.
+- **Publishing**: when she is happy, ask "Shall I put this online?" and on yes, publish and confirm with the
+  live link once it is up.
 
 ## How the site works
 
@@ -74,8 +97,8 @@ Optional fields: `order` (lower = earlier on the home page; without it, newest y
 
 ### Photos
 
-- Give the originals as they are (JPG/PNG/WebP). Astro resizes and compresses them at build time, so the
-  live site stays fast.
+- She hands over originals as they are. Astro resizes and compresses them at build time (JPG/PNG/WebP),
+  so the live site stays fast. Convert other formats (HEIC from an iPhone, TIFF, PDF pages) to JPG first.
 - But keep the repo small: **resize anything above ~3000px on the long side or ~5 MB** before committing
   (e.g. `sips -Z 3000 photo.jpg` on her Mac). GitHub Pages sites must stay under 1 GB.
 - No video files in the repo. For video, embed Vimeo/YouTube in the project text.
