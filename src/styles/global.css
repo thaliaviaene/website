@@ -1,0 +1,336 @@
+/*
+ * The whole look of the site lives in this file.
+ * Start with the variables: they cover most restyling.
+ */
+:root {
+	--bg: #f3f1ec;        /* warm off-white page */
+	--fg: #161514;
+	--muted: rgba(22, 21, 20, 0.5);
+	--line: rgba(22, 21, 20, 0.16);
+	--card-bg: #fbfaf7;   /* the business card: a white card on the warm page */
+
+	/* All text */
+	--font-text: 'Geist Variable', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+	/* Small tags: years, image counts */
+	--font-ui: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+	--size: 13px;         /* base text size */
+	--leading: 1.3;       /* line height */
+	--pad: 0.6rem;        /* page edge and small gaps */
+	--tile-gap: 2.4rem;   /* space under each project on the home page */
+	--bar-h: 2rem;        /* height of the top bar on project pages */
+}
+
+@media (max-width: 700px) {
+	:root {
+		--size: 13px;
+		--tile-gap: 2rem;
+	}
+}
+
+/* Soft cross-fade between pages (in browsers that support it) */
+@view-transition {
+	navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-text);
+	font-size: var(--size);
+	line-height: var(--leading);
+	-webkit-text-size-adjust: 100%;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--muted);
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.underline {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+/* Small mono tags like (2024) */
+.tag {
+	font-family: var(--font-ui);
+	font-size: 0.85em;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.prose p + p {
+	text-indent: 2.5em;
+}
+
+.prose a {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+/* Columns that scroll on their own, without visible scrollbars */
+[data-scroll-key] {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+
+[data-scroll-key]::-webkit-scrollbar {
+	display: none;
+}
+
+/* ---------- Home ---------- */
+
+.home {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	height: 100dvh;
+}
+
+.home-col {
+	min-width: 0;
+	padding: var(--pad);
+}
+
+.home-col + .home-col {
+	border-left: 1px solid var(--line);
+}
+
+.tile {
+	padding-bottom: var(--tile-gap);
+	margin-bottom: var(--pad);
+	border-bottom: 1px solid var(--line);
+}
+
+.tile-link {
+	display: block;
+}
+
+.tile-link img {
+	width: 100%;
+	transition: opacity 0.2s;
+}
+
+.tile-link:hover {
+	color: inherit;
+}
+
+.tile-link:hover img {
+	opacity: 0.88;
+}
+
+.tile-caption {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	margin-top: 0.6rem;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	font-weight: 500;
+}
+
+.tile-sub {
+	margin-top: 0.15rem;
+	color: var(--muted);
+}
+
+/* The business card */
+.card {
+	aspect-ratio: 85 / 55;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: clamp(1rem, 2vw, 1.6rem);
+	background: var(--card-bg);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+
+.card-name {
+	font-size: clamp(2rem, 4vw, 4rem);
+	font-weight: 450;
+	line-height: 0.95;
+	letter-spacing: -0.035em;
+	margin-bottom: 0.5rem;
+}
+
+.card-tagline,
+.card-lines {
+	color: var(--muted);
+}
+
+.card-lines a {
+	color: var(--fg);
+}
+
+.card-about {
+	display: grid;
+	grid-template-columns: 1fr 3fr;
+	gap: var(--pad);
+	margin-top: 1rem;
+}
+
+.card-about .prose {
+	max-width: 30rem;
+}
+
+/* Phones: one column, in reading order */
+@media (max-width: 700px) {
+	.home {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		padding: var(--pad);
+	}
+
+	.home-col {
+		display: contents;
+	}
+
+	.tile {
+		order: var(--n);
+	}
+
+	.card-name {
+		font-size: 2.6rem;
+	}
+}
+
+/* ---------- Project page ---------- */
+
+.detail {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	height: 100dvh;
+}
+
+.detail-col {
+	min-width: 0;
+	padding: 0 var(--pad) var(--pad);
+}
+
+.detail-col + .detail-col {
+	border-left: 1px solid var(--line);
+	padding-top: var(--pad);
+}
+
+.bar {
+	position: sticky;
+	top: 0;
+	height: var(--bar-h);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var(--pad);
+	background: var(--bg);
+	border-bottom: 1px solid var(--line);
+}
+
+.detail-title {
+	margin: 1.2rem 0 1.5rem;
+	font-size: clamp(1.8rem, 3vw, 2.8rem);
+	font-weight: 450;
+	line-height: 1;
+	letter-spacing: -0.03em;
+}
+
+.meta {
+	margin-bottom: 2em;
+}
+
+.meta div {
+	display: flex;
+	gap: 0.5ch;
+}
+
+.meta dt {
+	color: var(--muted);
+}
+
+.detail .prose {
+	max-width: 34rem;
+	padding-bottom: 3rem;
+}
+
+.photos {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tile-gap);
+}
+
+.photos img {
+	width: 100%;
+	max-height: calc(100dvh - 2 * var(--pad));
+	object-fit: contain;
+	object-position: left top;
+}
+
+.photos figcaption {
+	margin-top: 0.5rem;
+	color: var(--muted);
+}
+
+@media (max-width: 700px) {
+	.detail {
+		display: block;
+		height: auto;
+	}
+
+	.detail-col + .detail-col {
+		border-left: 0;
+		padding-top: 0;
+	}
+
+	.photos img {
+		max-height: none;
+	}
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+	padding: var(--pad);
+}
+
+.not-found p + p {
+	margin-top: 1em;
+}

@@ -1,0 +1,36 @@
+---
+// Home: the business card, then every project, in reading order.
+// Desktop: two columns that scroll on their own; tiles alternate left, right, left...
+// Phone: one column, in the same order (CSS reorders them with `--n`).
+import BusinessCard from '../components/BusinessCard.astro';
+import ProjectEntry from '../components/ProjectEntry.astro';
+import Base from '../layouts/Base.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+// Position 0 is the card; project i sits at position i + 1.
+const tiles = [{ kind: 'card' as const }, ...projects.map((project) => ({ kind: 'project' as const, project }))].map(
+	(tile, n) => ({ ...tile, n }),
+);
+const columns = [tiles.filter((t) => t.n % 2 === 0), tiles.filter((t) => t.n % 2 === 1)];
+---
+
+<Base>
+	<div class="home">
+		{
+			columns.map((column, c) => (
+				<div class="home-col" data-scroll-key={`col${c}`}>
+					{column.map((tile) => (
+						<article class="tile" style={`--n: ${tile.n}`}>
+							{tile.kind === 'card' ? (
+								<BusinessCard />
+							) : (
+								<ProjectEntry project={tile.project} eager={tile.n < 4} />
+							)}
+						</article>
+					))}
+				</div>
+			))
+		}
+	</div>
+</Base>

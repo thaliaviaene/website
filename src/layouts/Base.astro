@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import { SITE } from '../site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Image URL for link previews (WhatsApp, Instagram, mail...) */
+	ogImage?: string;
+}
+
+const { title, description = SITE.description, ogImage } = Astro.props;
+const fullTitle = title ? `${title} — ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={new URL(path, Astro.site)} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body>
+		<slot />
+		<script>
+			// Remember how far each column was scrolled, so coming back lands where you left off.
+			const key = (el: HTMLElement) => `scroll:${location.pathname}:${el.dataset.scrollKey}`;
+			document.querySelectorAll<HTMLElement>('[data-scroll-key]').forEach((el) => {
+				const saved = sessionStorage.getItem(key(el));
+				if (saved) el.scrollTop = Number(saved);
+				let t: number | undefined;
+				el.addEventListener(
+					'scroll',
+					() => {
+						clearTimeout(t);
+						t = window.setTimeout(() => sessionStorage.setItem(key(el), String(el.scrollTop)), 100);
+					},
+					{ passive: true },
+				);
+			});
+		</script>
+	</body>
+</html>

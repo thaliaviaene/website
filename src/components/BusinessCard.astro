@@ -1,0 +1,26 @@
+---
+// Her "visitekaartje": always the first tile on the home page.
+// Content comes from src/content/card.md.
+import { getEntry, render } from 'astro:content';
+
+const card = await getEntry('card', 'card');
+if (!card) throw new Error('src/content/card.md is missing');
+const { Content } = await render(card);
+const { name, tagline, lines } = card.data;
+---
+
+<div class="card">
+	<div>
+		<h1 class="card-name">{name}</h1>
+		{tagline && <p class="card-tagline">{tagline}</p>}
+	</div>
+	<ul class="card-lines">
+		{lines.map((l) => <li>{l.href ? <a href={l.href}>{l.label}</a> : l.label}</li>)}
+	</ul>
+</div>
+<div class="card-about">
+	<h2>About</h2>
+	<div class="prose">
+		<Content />
+	</div>
+</div>
