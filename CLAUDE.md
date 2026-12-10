@@ -5,6 +5,10 @@ Portfolio website of **Thalia Viaene, scenographer**. Live at https://thaliaviae
 Thalia maintains this site herself by asking Claude in the Claude desktop app. She may write in Dutch:
 answer in her language. **The website itself is in English.**
 
+Her email address is **contact@thaliaviaene.be** (forwarded to her personal inbox). Use it wherever an
+email is needed: on the site, for git commits, for service sign-ups. Never put her private address in
+this repo: the repo is public.
+
 ## Working with Thalia (read this first)
 
 Thalia is a scenographer, not a developer, and has **no technical background at all**. She is the
@@ -26,9 +30,8 @@ art director; you are the whole technical team. She gives direction and material
   `IMG_4021.HEIC`, text pasted from an email or a Word file, in Dutch. Convert it yourself: HEIC → JPG,
   rename to `01.jpg`, `02.jpg`..., translate and polish the text into good English and show her the
   English version for approval.
-- **Mood images and references are for inspiration only.** Never put them on the site.
-- **Publishing**: when she is happy, ask "Shall I put this online?" and on yes, publish and confirm with the
-  live link once it is up.
+- **Publishing**: updates are frequent and low-stakes. When a change is done and looks right, just put
+  it online and tell her it's live. No need to ask first.
 
 ## How the site works
 
@@ -115,8 +118,8 @@ delete them as her real projects come in. Don't leave any placeholder online onc
 - **Preview**: start the `site` server from `.claude/launch.json` (`npm run dev`, http://localhost:4321) and
   show it in the app's browser pane. Check desktop and phone width (375px) after layout changes.
 - Before publishing: `npm run check` (types/content) and `npm run build` must pass without errors.
-- **Publishing** = commit and push to `main`. Ask Thalia before pushing ("Shall I put this online?"), use
-  short clear commit messages, then confirm it is live (`gh run watch`, then open https://thaliaviaene.be).
+- **Publishing** = commit and push to `main`, with short clear commit messages. Then confirm it is live
+  (`gh run watch`, then open https://thaliaviaene.be).
 - Larger experiments (a new layout, say): do them on a branch, preview locally, merge into `main` when she
   is happy.
 - Requirements on a new machine: Node 22+ (`brew install node`), git, and `gh` (`brew install gh`,
