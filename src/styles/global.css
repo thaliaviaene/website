@@ -3,7 +3,7 @@
  * Start with the variables: they cover most restyling.
  */
 :root {
-	--bg: #e7ddc7;        /* warm sand, the paper colour of her business card */
+	--bg: #ffffff;        /* white page */
 	--fg: #161514;
 	--muted: rgba(22, 21, 20, 0.5);
 	--line: rgba(22, 21, 20, 0.16);

@@ -1,10 +1,10 @@
 ---
 // Her "visitekaartje": always the first tile on the home page.
-// The card itself is her own design (src/assets/business-card.png).
+// The card itself is her own design (src/assets/business-card.jpg).
 // The text from src/content/card.md is kept for search engines and screen readers, and the bio shows below.
 import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
-import cardImage from '../assets/business-card.png';
+import cardImage from '../assets/business-card.jpg';
 
 const card = await getEntry('card', 'card');
 if (!card) throw new Error('src/content/card.md is missing');
@@ -16,7 +16,7 @@ const { name, tagline, lines } = card.data;
 	<Image
 		src={cardImage}
 		alt={`Business card: ${name}, ${tagline ?? ''}`}
-		widths={[600, 900, 1200, 1770]}
+		widths={[600, 900, 1200, 1720]}
 		sizes="(max-width: 700px) 100vw, 50vw"
 		loading="eager"
 	/>
