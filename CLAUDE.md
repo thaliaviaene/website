@@ -53,11 +53,11 @@ Inspired by a Cargo template plus her mood board: editorial, quiet, lots of whit
 
 - **Home** (`src/pages/index.astro`): two columns that each scroll on their own, divided by a thin line.
   Tiles run in reading order: left, right, left, right... The first tile is always her **business card**
-  ("visitekaartje"), then one **hero image per project**, with `TITLE (year)` and a muted line underneath.
+  ("visitekaartje", her own design: `src/assets/business-card.png`, cut out with transparent edges), then one **hero image per project**, with `TITLE (year)` and a muted line underneath.
   On phones (≤700px) it becomes one column in the same order.
 - **Project page** (`src/pages/projects/[slug].astro`): title, details and text on the left; all photos on
   the right, each side scrolling on its own. Stacks on phones.
-- Look: soft cream page (`#faf8eb`, taken from her reference image), near-black text, thin rules.
+- Look: warm sand page (`#e7ddc7`, the paper colour of her business card), near-black text, thin rules.
   Typography after her zine/print reference: **Arimo** (a Helvetica-like grotesk), everything in small
   **capitals** (11px), tight line height, slightly wide word spacing, justified text blocks, bold for names
   and titles. Fonts are self-hosted via npm (`@fontsource-variable/*`): no Google Fonts, no trackers, no cookies.

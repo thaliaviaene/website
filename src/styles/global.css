@@ -3,11 +3,10 @@
  * Start with the variables: they cover most restyling.
  */
 :root {
-	--bg: #faf8eb;        /* soft cream page */
+	--bg: #e7ddc7;        /* warm sand, the paper colour of her business card */
 	--fg: #161514;
 	--muted: rgba(22, 21, 20, 0.5);
 	--line: rgba(22, 21, 20, 0.16);
-	--card-bg: #fefdf8;   /* the business card: a slightly lighter card on the cream page */
 
 	/* All text: a plain grotesk, set in small capitals with tight lines (print/zine feel) */
 	--font-text: 'Arimo Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -91,6 +90,16 @@ ul {
 	margin: 0;
 	padding: 0;
 	list-style: none;
+}
+
+/* Hidden on screen, still read by search engines and screen readers */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .underline {
@@ -182,29 +191,9 @@ ul {
 	color: var(--muted);
 }
 
-/* The business card */
-.card {
-	aspect-ratio: 85 / 55;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	padding: clamp(1rem, 2vw, 1.6rem);
-	background: var(--card-bg);
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 24px rgba(0, 0, 0, 0.05);
-}
-
-.card-name {
-	font-weight: 700;
-	margin-bottom: 0.1rem;
-}
-
-.card-tagline,
-.card-lines {
-	color: var(--muted);
-}
-
-.card-lines a {
-	color: var(--fg);
+/* The business card: her own design, shown as an image */
+.card img {
+	width: 100%;
 }
 
 .card-about {
