@@ -3,19 +3,23 @@
  * Start with the variables: they cover most restyling.
  */
 :root {
-	--bg: #f3f1ec;        /* warm off-white page */
+	--bg: #faf8eb;        /* soft cream page */
 	--fg: #161514;
 	--muted: rgba(22, 21, 20, 0.5);
 	--line: rgba(22, 21, 20, 0.16);
-	--card-bg: #fbfaf7;   /* the business card: a white card on the warm page */
+	--card-bg: #fefdf8;   /* the business card: a slightly lighter card on the cream page */
 
-	/* All text */
-	--font-text: 'Geist Variable', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-	/* Small tags: years, image counts */
-	--font-ui: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+	/* All text: a plain grotesk, set in small capitals with tight lines (print/zine feel) */
+	--font-text: 'Arimo Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	/* Small tags: years, image counts (same face as the text) */
+	--font-ui: var(--font-text);
+	--case: uppercase;
+	--weight: 500;
+	--tracking: 0.01em;   /* space between letters */
+	--word-gap: 0.25em;   /* extra space between words */
 
-	--size: 13px;         /* base text size */
-	--leading: 1.3;       /* line height */
+	--size: 11px;         /* base text size */
+	--leading: 1.05;      /* line height */
 	--pad: 0.6rem;        /* page edge and small gaps */
 	--tile-gap: 2.4rem;   /* space under each project on the home page */
 	--bar-h: 2rem;        /* height of the top bar on project pages */
@@ -45,6 +49,10 @@ html {
 	font-family: var(--font-text);
 	font-size: var(--size);
 	line-height: var(--leading);
+	font-weight: var(--weight);
+	text-transform: var(--case);
+	letter-spacing: var(--tracking);
+	word-spacing: var(--word-gap);
 	-webkit-text-size-adjust: 100%;
 	-webkit-font-smoothing: antialiased;
 }
@@ -93,9 +101,13 @@ ul {
 /* Small mono tags like (2024) */
 .tag {
 	font-family: var(--font-ui);
-	font-size: 0.85em;
 	color: var(--muted);
 	white-space: nowrap;
+}
+
+/* Text blocks run edge to edge, like the reference print */
+.prose {
+	text-align: justify;
 }
 
 .prose p + p {
@@ -164,13 +176,9 @@ ul {
 	align-items: baseline;
 	gap: 1rem;
 	margin-top: 0.6rem;
-	text-transform: uppercase;
-	letter-spacing: 0.02em;
-	font-weight: 500;
 }
 
 .tile-sub {
-	margin-top: 0.15rem;
 	color: var(--muted);
 }
 
@@ -186,11 +194,8 @@ ul {
 }
 
 .card-name {
-	font-size: clamp(2rem, 4vw, 4rem);
-	font-weight: 450;
-	line-height: 0.95;
-	letter-spacing: -0.035em;
-	margin-bottom: 0.5rem;
+	font-weight: 700;
+	margin-bottom: 0.1rem;
 }
 
 .card-tagline,
@@ -230,9 +235,6 @@ ul {
 		order: var(--n);
 	}
 
-	.card-name {
-		font-size: 2.6rem;
-	}
 }
 
 /* ---------- Project page ---------- */
@@ -267,10 +269,7 @@ ul {
 
 .detail-title {
 	margin: 1.2rem 0 1.5rem;
-	font-size: clamp(1.8rem, 3vw, 2.8rem);
-	font-weight: 450;
-	line-height: 1;
-	letter-spacing: -0.03em;
+	font-weight: 700;
 }
 
 .meta {

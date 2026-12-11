@@ -57,9 +57,10 @@ Inspired by a Cargo template plus her mood board: editorial, quiet, lots of whit
   On phones (≤700px) it becomes one column in the same order.
 - **Project page** (`src/pages/projects/[slug].astro`): title, details and text on the left; all photos on
   the right, each side scrolling on its own. Stacks on phones.
-- Look: warm off-white page (`#f3f1ec`), near-black text, thin rules, font **Geist** (with **Geist Mono**
-  only for small tags like `(2025)`). Fonts are self-hosted via npm (`@fontsource-variable/*`): no Google
-  Fonts, no trackers, no cookies.
+- Look: soft cream page (`#faf8eb`, taken from her reference image), near-black text, thin rules.
+  Typography after her zine/print reference: **Arimo** (a Helvetica-like grotesk), everything in small
+  **capitals** (11px), tight line height, slightly wide word spacing, justified text blocks, bold for names
+  and titles. Fonts are self-hosted via npm (`@fontsource-variable/*`): no Google Fonts, no trackers, no cookies.
 - **No em dashes (—), en dashes (–), middle dots (·) or ellipsis characters (…)** anywhere in the site's
   text, titles or descriptions. Use commas or plain words instead. Same when writing her project texts.
 - **All styling lives in `src/styles/global.css`**, with variables at the top (colours, fonts, sizes,

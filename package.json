@@ -13,8 +13,7 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/arimo": "^5.3.1",
     "astro": "^7.5.0"
   },
   "devDependencies": {
