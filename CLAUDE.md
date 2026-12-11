@@ -104,7 +104,8 @@ The fields a project can have are defined (and validated) in `src/content.config
    ```
 
 Optional fields: `order` (lower = earlier on the home page; without it, newest year first),
-`draft: true` (hide without deleting), `hero`, `captions`, `credits`, `summary`.
+`draft: true` (hide without deleting), `hideFromSearch: true` (shown on the site but kept out of Google,
+for work not yet released), `hero`, `captions`, `credits`, `summary`.
 
 ### Photos
 

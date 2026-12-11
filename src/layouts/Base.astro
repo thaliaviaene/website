@@ -8,9 +8,11 @@ interface Props {
 	description?: string;
 	/** Image URL for link previews (WhatsApp, Instagram, mail...) */
 	ogImage?: string;
+	/** Ask search engines not to list this page or its images */
+	noindex?: boolean;
 }
 
-const { title, description = SITE.description, ogImage } = Astro.props;
+const { title, description = SITE.description, ogImage, noindex = false } = Astro.props;
 const fullTitle = title ? `${title}, ${SITE.name}` : SITE.name;
 const path = Astro.url.pathname;
 ---
@@ -22,6 +24,7 @@ const path = Astro.url.pathname;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex, nofollow, noimageindex, noarchive" />}
 		<link rel="canonical" href={new URL(path, Astro.site)} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta property="og:type" content="website" />

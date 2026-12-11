@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { project, eager = false } = Astro.props;
-const { title, role, venue, year } = project.data;
+const { title, role, venue, year, hideFromSearch } = project.data;
 const hero = heroFor(project);
 const url = projectUrl(project);
 ---
 
-<a href={url} class="tile-link">
+<a href={url} class="tile-link" rel={hideFromSearch ? 'nofollow' : undefined} data-nosnippet={hideFromSearch ? '' : undefined}>
 	{
 		hero && (
 			<Image

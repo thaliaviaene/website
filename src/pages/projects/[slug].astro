@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { project, next } = Astro.props;
-const { title, role, venue, year, summary, credits } = project.data;
+const { title, role, venue, year, summary, credits, hideFromSearch } = project.data;
 const { Content } = await render(project);
 const photos = photosFor(project);
 const hero = heroFor(project);
@@ -33,12 +33,12 @@ const meta: [string, string | number][] = [
 ];
 ---
 
-<Base title={title} description={summary} ogImage={ogImage}>
+<Base title={title} description={summary} ogImage={ogImage} noindex={hideFromSearch}>
 	<div class="detail">
 		<section class="detail-col" data-scroll-key="text">
 			<header class="bar">
 				<a href="/">← Close</a>
-				{next.id !== project.id && <a href={projectUrl(next)}>Next →</a>}
+				{next.id !== project.id && <a href={projectUrl(next)} rel={next.data.hideFromSearch ? 'nofollow' : undefined}>Next →</a>}
 			</header>
 			<h1 class="detail-title">{title}</h1>
 			<dl class="meta">

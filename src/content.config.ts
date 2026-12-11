@@ -28,6 +28,9 @@ const projects = defineCollection({
 			captions: z.record(z.string(), z.string()).default({}),
 			// Position on the home page: lower comes first. Without it: newest year first.
 			order: z.number().optional(),
+			// Keep a project out of Google and other search engines (e.g. a series not yet released).
+			// It still shows on the site; its page is marked "don't index" and links to it are not followed.
+			hideFromSearch: z.boolean().default(false),
 			// Hide a project without deleting it
 			draft: z.boolean().default(false),
 		}),
